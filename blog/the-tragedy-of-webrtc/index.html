@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+The Tragedies of WebRTC - Pion
+</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/styles.css" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <meta name="theme-color" content="#e53935">
+    <meta property="og:site_name" content="Pion" />
+
+    <link rel="alternate" type="application/rss+xml" title="Pion Blog" href="https://pion.ly/blog/rss.xml">
+    <link rel="alternate" type="application/atom+xml" title="Pion Blog" href="https://pion.ly/blog/atom.xml">
+
+    
+
+<link rel="canonical" href="https://pion.ly/blog/the-tragedy-of-webrtc/">
+
+
+<meta name="description" content="Lies, Laziness and Apathy that held WebRTC back" />
+<meta property="og:description" content="Lies, Laziness and Apathy that held WebRTC back" />
+
+
+<meta property="og:title" content="The Tragedies of WebRTC" />
+<meta property="og:url" content="https://pion.ly/blog/the-tragedy-of-webrtc/" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://pion.ly/social.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="460" />
+<meta property="og:image:height" content="460" />
+<meta property="og:image:alt" content="Pion logo" />
+
+
+<meta name="article:author" content="Sean DuBois" />
+
+
+
+<meta name="article:published_time" content='1970-01-01T00:00:00+0000' />
+
+
+
+
+
+</head>
+
+<body>
+    <main>
+        <header>
+            <nav class="links">
+                <a href="/">
+                    <svg class="pion-logo" viewBox="0 0 423 125" preserveAspectRatio="xMidYMid meet" width="100%"
+                        height="100%">
+                        <use href="/img/pion-logo.svg#Page-1"></use>
+                    </svg>
+                </a>
+                <a href="/blog">Blog</a>
+                <a href="/why-pion">Why Pion?</a>
+                <a href="https://explainer.pion.ly/">SDP Explainer</a>
+
+                <div class="brand-links">
+                    <a href="https://x.com/_pion">
+    <img class="brand-icon" src="/img/brand/x.svg" alt="X Logo" width="24" height="24">
+</a>
+<a href="https://github.com/pion">
+    <img class="brand-icon" src="/img/brand/github.svg" alt="GitHub Logo" width="24" height="24">
+</a>
+<a href="https://bsky.app/profile/pion.ly">
+    <img class="brand-icon" src="/img/brand/bluesky.svg" alt="Bluesky Logo" width="24" height="24">
+</a>
+<a href="https://discord.gg/6EsQz85vPE">
+    <img class="brand-icon" src="/img/brand/discord.svg" alt="Discord Logo" width="24" height="24">
+</a>
+
+                </div>
+            </nav>
+        </header>
+
+        
+<article class="post-article">
+    <div class="article-header">
+        <h1>The Tragedies of WebRTC</h1>
+        
+        <p class="details">
+            <span class="authors">Sean DuBois</span> — <time datetime="1970-01-01">1970-01-01</time>
+        </p>
+        
+    </div>
+
+    <div class="article-content">
+        <p>I find joy working with WebRTC because of its range. It has a unique combination
+of technologies. WebRTC is the only technology that lets you do real-time media
+and data with client/server and P2P across web, mobile, desktop and embedded.</p>
+<p>WebRTC still hasn't reached its full potential. We can continue to improve software,
+API and protocol. The biggest place it can still improve is education. I see so many
+users struggle for no reason. They will roll their own technology or, worse, adopt proprietary
+solutions. The vendors behind them will publish FUD to improve their bottom line.</p>
+<p>These are some of the things I have encountered and wish were better.</p>
+<h2 id="i-don-t-like-webrtc-software"><a class="zola-anchor" href="#i-don-t-like-webrtc-software" aria-label="Anchor link for: i-don-t-like-webrtc-software">I don't like WebRTC software</a></h2>
+<p>Users/developers will write blog posts about how 'WebRTC is bad because of...'</p>
+<ul>
+<li>Long build times</li>
+<li>Large binary size</li>
+<li>Don't like C++</li>
+<li>Hard to modify</li>
+</ul>
+<p>This one frustrates me a lot because other ecosystems rarely get the same critique.
+If you use HTTP it's totally normal to switch between browsers and servers. No
+one ever said 'HTTP is bad because I don't like N server'. I feel bad for these
+users who struggle on this one.</p>
+<h2 id="webrtc-is-bad-because-of-the-browser-api"><a class="zola-anchor" href="#webrtc-is-bad-because-of-the-browser-api" aria-label="Anchor link for: webrtc-is-bad-because-of-the-browser-api">WebRTC is bad because of the browser API</a></h2>
+<p>Often you will read blog posts claiming 'WebRTC cannot do X/Y'. Companies will then
+claim their protocol doesn't suffer the same fate. Things like...</p>
+<ul>
+<li>No control over the jitter buffer</li>
+<li>No control over congestion control</li>
+<li>No control over the encoder</li>
+<li>No access to RTP/RTCP packets</li>
+<li>No control over which ICE candidates are used</li>
+</ul>
+<p>I find these articles frustrating because they engage in two tactics.</p>
+<p>First, they compare browser WebRTC to their protocol in native code. If you do
+WebRTC outside the browser, all the things above are easily controllable.</p>
+<p>Second, they ignore that you will never get full control over congestion control in the browser.
+If you are running untrusted code, the browser needs to protect against congestion collapse.
+Any congestion control implemented in JavaScript just stacks a second controller on top of the browser's.</p>
+<h2 id="codec-wars"><a class="zola-anchor" href="#codec-wars" aria-label="Anchor link for: codec-wars">Codec Wars</a></h2>
+<h2 id="configs-for-me-not-for-thee"><a class="zola-anchor" href="#configs-for-me-not-for-thee" aria-label="Anchor link for: configs-for-me-not-for-thee">Configs for me, not for thee</a></h2>
+<p>At certain points Google added features to WebRTC in the browser that only they could use.
+Some of the cynicism/distrust/frustration in the WebRTC space started with this. Developers
+felt they couldn't compete with Google when using WebRTC.</p>
+<ul>
+<li><strong><a rel="external" href="https://webrtchacks.com/chrome-screensharing-getdisplaymedia/">Screen sharing</a></strong> Hangouts was able to screen share with a built-in extension. Everyone else had to install a browser extension.</li>
+<li><strong><a rel="external" href="https://webrtchacks.com/hangout-analysis-philipp-hancke/">Simulcast</a></strong> Simulcast in Chrome was turned on by munging the SDP and adding an undocumented
+<code>a=x-google-flag:conference</code>. Hangouts used it for years before the standard API existed.</li>
+<li><strong><a rel="external" href="https://webrtchacks.com/meet-vs-duo-2-faces-of-googles-webrtc/">VP9 SVC</a></strong> Meet enabled VP9 SVC with munged SDP while the standard API was still years away.</li>
+<li><strong><a rel="external" href="https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_coding/audio_network_adaptor/config.proto">Audio Network Adaptation</a></strong> Configured with an undocumented protobuf encoded into a string.</li>
+<li><strong><a rel="external" href="https://medium.com/@ggarciabernardo/another-sneaky-webrtc-optimisation-only-known-by-google-meet-remoteestimate-rtcp-packets-1d8f835eff67">RemoteEstimate</a></strong> Meet's servers send a proprietary RTCP <code>goog</code> APP packet with a bandwidth estimate.
+Chrome uses it to keep bitrate stable when latency changes. No one outside Google knew about it for years.</li>
+<li><strong><a rel="external" href="https://news.ycombinator.com/item?id=40918052">System stats</a></strong> Chrome's built-in <code>hangout_services</code> extension gives <code>*.google.com</code>
+CPU, GPU and memory usage. That is how Meet's troubleshooting panel works. No other site can do this.</li>
+</ul>
+<h2 id="lack-of-empathy-for-other-use-cases"><a class="zola-anchor" href="#lack-of-empathy-for-other-use-cases" aria-label="Anchor link for: lack-of-empathy-for-other-use-cases">Lack of empathy for other use cases</a></h2>
+<p>Features of WebRTC that some depend on are detested by others. I think of
+WebRTC's feature richness as 'a rising tide lifts all boats'. Everyone converging around one
+protocol makes things better for everyone.</p>
+<h3 id="ice-slows-down-my-server"><a class="zola-anchor" href="#ice-slows-down-my-server" aria-label="Anchor link for: ice-slows-down-my-server">ICE slows down my server</a></h3>
+<p>Developers don't like the complexity that ICE adds to their servers. They are optimizing for
+scale and lowest connection times. So for them ICE doesn't bring anything.</p>
+<p>Projects like <a rel="external" href="https://snowflake.torproject.org/">Tor Snowflake</a> wouldn't exist without ICE.
+Many robotics and VPN companies only exist because of ICE. These companies all contribute
+to the WebRTC ecosystem. Without their feedback, bug testing and PRs, WebRTC wouldn't be nearly as good.</p>
+<h3 id="rtp-rtcp-i-can-do-better"><a class="zola-anchor" href="#rtp-rtcp-i-can-do-better" aria-label="Anchor link for: rtp-rtcp-i-can-do-better">RTP/RTCP, I can do better!</a></h3>
+<p>Often I see developers critique RTP/RTCP and try to roll their own. Either they push
+video over DataChannels or something else entirely. Developers will ship an MVP that is
+simple. As time goes on they add more and more features, and eventually end up re-implementing RTP.</p>
+<h3 id="sctp-bloats-my-code-base"><a class="zola-anchor" href="#sctp-bloats-my-code-base" aria-label="Anchor link for: sctp-bloats-my-code-base">SCTP bloats my code base</a></h3>
+<p>SCTP was another one that some media developers would complain about.
+I would often hear complaints about how the protocol is too complicated.
+They argued that sending data over RTP would have been better. Another
+complaint was that they didn't like usrsctp itself.</p>
+<p>SCTP solves quite a bit that people don't appreciate. You are able to
+accomplish high throughput transfers on a wide range of different networks.
+Things like <a rel="external" href="https://webtorrent.io/">WebTorrent</a> would never exist if clients
+had to roll this themselves.</p>
+<h2 id="webrtc-doesn-t-scale"><a class="zola-anchor" href="#webrtc-doesn-t-scale" aria-label="Anchor link for: webrtc-doesn-t-scale">WebRTC doesn't scale</a></h2>
+<h2 id="webrtc-loses-packets"><a class="zola-anchor" href="#webrtc-loses-packets" aria-label="Anchor link for: webrtc-loses-packets">WebRTC loses packets</a></h2>
+<h2 id="webrtc-can-only-do-low-quality-media"><a class="zola-anchor" href="#webrtc-can-only-do-low-quality-media" aria-label="Anchor link for: webrtc-can-only-do-low-quality-media">WebRTC can only do low quality media</a></h2>
+<h2 id="webrtc-leaks-your-ip"><a class="zola-anchor" href="#webrtc-leaks-your-ip" aria-label="Anchor link for: webrtc-leaks-your-ip">WebRTC leaks your IP</a></h2>
+
+    </div>
+</article>
+
+
+
+        <footer>
+            <div class="icons">
+                <a href="https://x.com/_pion">
+    <img class="brand-icon" src="/img/brand/x.svg" alt="X Logo" width="24" height="24">
+</a>
+<a href="https://github.com/pion">
+    <img class="brand-icon" src="/img/brand/github.svg" alt="GitHub Logo" width="24" height="24">
+</a>
+<a href="https://bsky.app/profile/pion.ly">
+    <img class="brand-icon" src="/img/brand/bluesky.svg" alt="Bluesky Logo" width="24" height="24">
+</a>
+<a href="https://discord.gg/6EsQz85vPE">
+    <img class="brand-icon" src="/img/brand/discord.svg" alt="Discord Logo" width="24" height="24">
+</a>
+
+            </div>
+        </footer>
+
+    </main>
+</body>
+
+</html>
